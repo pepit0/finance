@@ -33,6 +33,8 @@ const founders: FounderSlot[] = [
     role: "Co-founder",
     detail: "Creative Director",
     img: sahandImage,
+    // Portrait source: raise the crop so his head sits near the top of the square
+    photoPosition: "center 20%",
     bio: "Spends his time building real connections. A strong creative force who's always coming up with new ideas that push our work forward day by day.",
   },
 ];
