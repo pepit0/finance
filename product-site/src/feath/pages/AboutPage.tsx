@@ -11,7 +11,7 @@ import { Reveal } from "../Reveal";
 const founders: FounderSlot[] = [
   {
     name: "Daniel Sharifian",
-    role: "Founder",
+    role: "Co-founder",
     detail: "Lead Developer",
     img: danielImage,
     // Crop a bit of headroom so the top of his head sits nearer the frame edge
