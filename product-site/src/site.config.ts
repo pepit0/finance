@@ -63,6 +63,8 @@ export type SiteConfig = {
   demoUrl: string;
   contactEmail: string;
   contactPhone: string;
+  socialInstagramUrl: string;
+  socialFacebookUrl: string;
   heroDifferentiators: HeroDifferentiator[];
   portfolioProjects: PortfolioProject[];
   features: SiteFeature[];
@@ -91,6 +93,8 @@ const defaults: SiteConfig = {
   demoUrl: "https://demo.sharifian.cfd/crm",
   contactEmail: "info@feath.xyz",
   contactPhone: "(587) 400-0985",
+  socialInstagramUrl: "https://instagram.com/feath.ai",
+  socialFacebookUrl: "",
   heroDifferentiators: [
     {
       title: "AI-integrated",
@@ -124,6 +128,13 @@ const defaults: SiteConfig = {
     }
   ],
   portfolioProjects: [
+    {
+      name: "Kamr.app",
+      url: "https://kamr.app",
+      description:
+        "Gathering app for events of every size · create an event, share a link or QR, and invite guests instantly with no download required.",
+      status: "live"
+    },
     {
       name: "Burdapp.com",
       url: "https://burdapp.com",
@@ -336,3 +347,6 @@ export function formspreeEndpoint(): string | null {
   }
   return `https://formspree.io/f/${raw}`;
 }
+
+/** Date shown as "Last updated" on the legal pages. Update when the policies change. */
+export const LEGAL_LAST_UPDATED = "January 1, 2026";

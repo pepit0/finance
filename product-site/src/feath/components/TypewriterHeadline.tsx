@@ -1,17 +1,24 @@
 import { useEffect, useState } from "react";
+import { usePageVisibility } from "../hooks/usePageVisibility";
 
-const HEADLINES = ["never miss a lead.", "close deals faster.", "automate everything.", "grow without chaos."];
+const HEADLINES = ["quality mobile apps.", "beautiful websites.", "faster processes.", "ideas come alive."];
 
-const SIZING_HEADLINE = HEADLINES.reduce((longest, headline) =>
-  headline.length > longest.length ? headline : longest,
-);
+// These overflow on mobile. Let them wrap; keep the rest on one line.
+const WRAP_HEADLINES = new Set(["quality mobile apps.", "beautiful websites.", "faster processes.", "ideas come alive."]);
+
+function wrapClass(headline: string) {
+  return WRAP_HEADLINES.has(headline) ? "" : "whitespace-nowrap";
+}
 
 export function TypewriterHeadline() {
   const [idx, setIdx] = useState(0);
   const [displayed, setDisplayed] = useState("");
   const [phase, setPhase] = useState<"typing" | "pausing" | "erasing">("typing");
+  const currentHeadline = HEADLINES[idx];
+  const visible = usePageVisibility();
 
   useEffect(() => {
+    if (!visible) return;
     const target = HEADLINES[idx];
     let t: ReturnType<typeof setTimeout>;
     if (phase === "typing") {
@@ -29,16 +36,22 @@ export function TypewriterHeadline() {
       setPhase("typing");
     }
     return () => clearTimeout(t);
-  }, [displayed, phase, idx]);
+  }, [displayed, phase, idx, visible]);
 
   return (
-    <span className="inline-grid align-top overflow-visible leading-[1.15]">
-      <span className="invisible col-start-1 row-start-1 whitespace-nowrap pb-[0.12em]" aria-hidden="true">
-        {SIZING_HEADLINE}
-        <span className="inline-block w-[3px] h-[0.8em] ml-0.5" />
-      </span>
+    <span className="inline-grid max-w-full align-top overflow-visible leading-[1.15]">
+      {HEADLINES.map((headline) => (
+        <span
+          key={headline}
+          className={`invisible col-start-1 row-start-1 pb-[0.12em] ${wrapClass(headline)}`}
+          aria-hidden="true"
+        >
+          {headline}
+          <span className="inline-block w-[3px] h-[0.8em] ml-0.5" />
+        </span>
+      ))}
       <span
-        className="col-start-1 row-start-1 bg-gradient-to-r from-primary via-emerald-400 to-primary bg-clip-text text-transparent whitespace-nowrap pb-[0.12em]"
+        className={`col-start-1 row-start-1 bg-gradient-to-r from-primary via-emerald-400 to-primary bg-clip-text text-transparent pb-[0.12em] ${wrapClass(currentHeadline)}`}
         style={{ backgroundSize: "200% auto", animation: "gradientShift 4s linear infinite" }}
       >
         {displayed}
